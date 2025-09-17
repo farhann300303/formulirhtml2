@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulir Pendaftaran Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      width: 90%;
+      max-width: 600px;
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00796b;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 6px;
+    }
+    .radio-group label {
+      font-weight: normal;
+      color: #444;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button {
+      background: #00796b;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #004d40;
+    }
+    button.reset {
+      background: #f5f5f5;
+      color: #333;
+    }
+    button.reset:hover {
+      background: #ddd;
+    }
+    .credit {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulir Pendaftaran</h1>
+    <form id="pendaftaran" method="post" action="#">
+      <label for="nama">Nama Lengkap *</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+
+      <label for="password">Password *</label>
+      <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" minlength="6" required>
+
+      <label>Jenis Kelamin *</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+        <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+        <label><input type="radio" name="gender" value="Lainnya"> Lainnya</label>
+      </div>
+
+      <label for="tgl">Tanggal Lahir *</label>
+      <input type="date" id="tgl" name="tgl_lahir" required>
+
+      <label for="alamat">Alamat *</label>
+      <textarea id="alamat" name="alamat" placeholder="Tulis alamat lengkap" required></textarea>
+
+      <label for="prodi">Program Studi *</label>
+      <select id="prodi" name="prodi" required>
+        <option value="">-- Pilih Program Studi --</option>
+        <option>Teknik Elektro</option>
+        <option>Teknik Mesin</option>
+        <option>Teknik Informatika</option>
+        <option>Manajemen Bisnis</option>
+        <option>Pendidikan Bahasa Inggris</option>
+      </select>
+
+      <div class="buttons">
+        <button type="reset" class="reset">Reset</button>
+        <button type="submit">Kirim</button>
+      </div>
+    </form>
+    <div class="credit">Created by Moch Farhan Fauzi</div>
+  </div>
+</body>
+</html>
